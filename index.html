@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>French Semester IV - Mastery Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+        }
+
+        .card-flip {
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card-flip.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            backface-visibility: hidden;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        .highlight {
+            background-color: #fef08a;
+            font-weight: bold;
+            padding: 0 4px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+    <header class="bg-slate-900/80 backdrop-blur-md text-white sticky top-0 z-50 border-b border-slate-800/60">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 text-lg">
+                    🇫🇷
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1
+                            class="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-indigo-100 to-indigo-300 bg-clip-text text-transparent">
+                            French Mastery Hub</h1>
+                        <span
+                            class="bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 rounded-full px-2 py-0.5 text-[9px] uppercase font-extrabold tracking-widest">Sem
+                            IV</span>
+                    </div>
+                    <p class="text-xs text-slate-400 font-medium">Complete Exam Preparation & Interactive Cheat Sheet
+                    </p>
+                </div>
+            </div>
+            <nav class="flex flex-wrap justify-center gap-1 bg-slate-950/60 p-1 rounded-2xl border border-slate-800/80">
+                <button onclick="switchTab('topic1')" id="btn-topic1"
+                    class="tab-btn px-3 py-1.5 rounded-xl text-xs md:text-sm font-semibold transition-all duration-300">Essays</button>
+                <button onclick="switchTab('topic2')" id="btn-topic2"
+                    class="tab-btn px-3 py-1.5 rounded-xl text-xs md:text-sm font-semibold transition-all duration-300">Vocab</button>
+                <button onclick="switchTab('topic3')" id="btn-topic3"
+                    class="tab-btn px-3 py-1.5 rounded-xl text-xs md:text-sm font-semibold transition-all duration-300">Grammar</button>
+                <button onclick="switchTab('topic6')" id="btn-topic6"
+                    class="tab-btn px-3 py-1.5 rounded-xl text-xs md:text-sm font-semibold transition-all duration-300">Translation</button>
+                <button onclick="switchTab('topic4')" id="btn-topic4"
+                    class="tab-btn px-3 py-1.5 rounded-xl text-xs md:text-sm font-semibold transition-all duration-300">Civilisation</button>
+                <button onclick="switchTab('topic5')" id="btn-topic5"
+                    class="tab-btn px-3 py-1.5 rounded-xl text-xs md:text-sm font-semibold transition-all duration-300">Reading</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+
+        <!-- TOPIC 1: ESSAYS -->
+        <section id="tab-topic1" class="tab-content block">
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-8 border border-slate-100">
+                <h2 class="text-2xl font-bold text-slate-900 mb-1">Topic 1: Production Écrite (Essay Writing - 10
+                    Topics)</h2>
+                <p class="text-slate-600">Select an essay topic from the sidebar. Study the structures, click the
+                    speaker icon to hear correct pronunciation, and practice building sentences interactively!</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Left panel: Essay list -->
+                <div class="w-full lg:w-1/3 space-y-2">
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 px-1">Select Essay Topic
+                    </p>
+                    <div id="essay-menu" class="space-y-1.5 max-h-[500px] overflow-y-auto pr-2"></div>
+                </div>
+
+                <!-- Right panel: Active Essay details -->
+                <div class="flex-grow w-full lg:w-2/3" id="active-essay-panel"></div>
+            </div>
+        </section>
+
+        <!-- TOPIC 2: VOCABULARY -->
+        <section id="tab-topic2" class="tab-content hidden">
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-8 border border-slate-100">
+                <h2 class="text-2xl font-bold text-slate-900 mb-1">Topic 2: Vocabulaire & Identification Visuelle</h2>
+                <p class="text-slate-600">Practice matching weather and clothing terms using flashcards, and play the
+                    visual quiz to identify various transport, food, profession, and household items.</p>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-800 mb-4 border-b pb-2 flex items-center gap-2"><span>☁️</span> La
+                Météo <span class="text-sm font-normal text-slate-500">(Weather)</span></h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10" id="weather-container"></div>
+
+            <h3 class="text-xl font-bold text-slate-800 mb-4 border-b pb-2 flex items-center gap-2"><span>🧥</span> Les
+                Vêtements <span class="text-sm font-normal text-slate-500">(Clothing)</span></h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12" id="clothing-container"></div>
+
+            <!-- Visual Quiz Section -->
+            <div class="bg-white rounded-2xl shadow-sm p-6 border border-slate-100">
+                <h3 class="text-xl font-bold text-slate-800 mb-2 border-b pb-2 flex items-center gap-2"><span>🎓</span>
+                    Practice Game: Image Identification</h3>
+                <p class="text-slate-600 mb-6">Look at the visual emoji clue, identify the category, and choose the
+                    correct French term.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-1 space-y-1.5 max-h-[400px] overflow-y-auto pr-2">
+                        <div id="vocab-quiz-nav" class="space-y-1.5"></div>
+                    </div>
+                    <div class="lg:col-span-2 bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between min-h-[300px]"
+                        id="vocab-quiz-card"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOPIC 3: GRAMMAR -->
+        <section id="tab-topic3" class="tab-content hidden animate-fade-in">
+            <div class="bg-indigo-900 rounded-2xl shadow-sm p-6 mb-8 border border-indigo-800 text-white">
+                <h2 class="text-2xl font-bold text-white mb-2">Topic 3: Grammaire - Cheat Rules & Practice (40 Marks)
+                </h2>
+                <p class="text-indigo-200">Study the rules, select a grammar category, and test yourself on all 40 exam
+                    preparation questions!</p>
+            </div>
+
+            <!-- Rules Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <div
+                    class="bg-indigo-50 rounded-2xl p-5 border-2 border-indigo-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3
+                            class="text-lg font-bold text-indigo-800 mb-2 border-b border-indigo-200 pb-1.5 flex items-center gap-2">
+                            ⏱️ 1. Past & Mixed Tenses</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-3"><strong>Futur Simple:</strong> Look for
+                            <em>demain</em> or <em>ce soir</em>. Stem + endings (-ai, -as, -a, -ons, -ez,
+                            -ont).<br><strong>Imparfait:</strong> For habits like <em>chaque</em> or <em>souvent</em>.
+                            Stem + endings (-ais, -ais, -ait, -ions, -iez, -aient).<br><strong>Présent:</strong>
+                            Regular/irregular present forms.</p>
+                    </div>
+                    <div
+                        class="bg-indigo-100 p-2.5 rounded-lg border border-indigo-300 text-xs text-indigo-900 font-medium">
+                        ⚠️ <strong>Note:</strong> Movement verbs (aller, arriver) use <strong>Être</strong> in Passé
+                        Composé and must agree in gender/number!
+                    </div>
+                </div>
+                <div
+                    class="bg-teal-50 rounded-2xl p-5 border-2 border-teal-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3
+                            class="text-lg font-bold text-teal-800 mb-2 border-b border-teal-200 pb-1.5 flex items-center gap-2">
+                            🔄 2. COD & COI</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-3"><strong>COD (Direct):</strong> No
+                            preposition "à" before the noun ➔ Use <strong>le</strong>, <strong>la</strong>,
+                            <strong>les</strong> (contracts to <strong>l'</strong> before vowels).<br><strong>COI
+                                (Indirect):</strong> Preposition "à" before a person ➔ Use <strong>lui</strong>
+                            (singular) or <strong>leur</strong> (plural).</p>
+                    </div>
+                    <div class="bg-teal-100 p-2.5 rounded-lg border border-teal-300 text-xs text-teal-900 font-medium">
+                        🔍 <strong>Tip:</strong> Pronouns go right BEFORE the conjugated verb (e.g. <em>Je les
+                            mange</em>).
+                    </div>
+                </div>
+                <div
+                    class="bg-amber-50 rounded-2xl p-5 border-2 border-amber-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3
+                            class="text-lg font-bold text-amber-800 mb-2 border-b border-amber-200 pb-1.5 flex items-center gap-2">
+                            🔗 3. Relative Pronouns</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-3">Check the word immediately AFTER the
+                            blank:<br><strong>qui:</strong> followed by a <strong>VERB</strong> (e.g. <em>Le chien qui
+                                court</em>).<br><strong>que/qu':</strong> followed by a <strong>SUBJECT</strong> (e.g.
+                            <em>Le livre que j'aime</em>).<br><strong>où:</strong> indicates a geographical
+                            <strong>PLACE</strong> or <strong>TIME</strong> (e.g. <em>La ville où j'habite</em>).</p>
+                    </div>
+                    <div
+                        class="bg-amber-100 p-2.5 rounded-lg border border-amber-300 text-xs text-amber-900 font-medium">
+                        💡 <strong>Try:</strong> Read the clause with the pronoun to see if it acts as subject or
+                        object!
+                    </div>
+                </div>
+            </div>
+
+            <!-- The Master Conjugation Table (Pronoun Rules) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-8">
+                <div class="border-b border-slate-100 pb-4 mb-6">
+                    <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <span>📋</span> The Master Conjugation Table (Pronoun Rules)
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-1">Memorize these specific endings mapped to each pronoun. This
+                        will help you instantly fill in the blanks for Present, Future, and Past tense questions.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Avoir Column -->
+                    <div
+                        class="bg-gradient-to-b from-slate-50 to-indigo-50/20 border border-slate-200/80 rounded-2xl p-4.5">
+                        <div class="flex items-center justify-between border-b border-indigo-100/60 pb-3 mb-3.5">
+                            <div>
+                                <h4 class="font-bold text-indigo-950 text-sm">Avoir <span
+                                        class="text-xs font-medium text-indigo-600">(To Have)</span></h4>
+                                <span
+                                    class="bg-indigo-500/10 text-indigo-600 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide block mt-1">Use
+                                    for Passé Composé</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">J'</span><span
+                                    class="text-xs font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">ai</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Tu</span><span
+                                    class="text-xs font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">as</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Il / Elle</span><span
+                                    class="text-xs font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">a</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Nous</span><span
+                                    class="text-xs font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">avons</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Vous</span><span
+                                    class="text-xs font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">avez</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Ils / Elles</span><span
+                                    class="text-xs font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">ont</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Être Column -->
+                    <div
+                        class="bg-gradient-to-b from-slate-50 to-teal-50/20 border border-slate-200/80 rounded-2xl p-4.5">
+                        <div class="flex items-center justify-between border-b border-teal-100/60 pb-3 mb-3.5">
+                            <div>
+                                <h4 class="font-bold text-teal-950 text-sm">Être <span
+                                        class="text-xs font-medium text-teal-600">(To Be)</span></h4>
+                                <span
+                                    class="bg-teal-500/10 text-teal-600 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide block mt-1">Use
+                                    for Movement Verbs</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Je</span><span
+                                    class="text-xs font-extrabold text-teal-600 bg-teal-50 px-2 py-0.5 rounded">suis</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Tu</span><span
+                                    class="text-xs font-extrabold text-teal-600 bg-teal-50 px-2 py-0.5 rounded">es</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Il / Elle</span><span
+                                    class="text-xs font-extrabold text-teal-600 bg-teal-50 px-2 py-0.5 rounded">est</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Nous</span><span
+                                    class="text-xs font-extrabold text-teal-600 bg-teal-50 px-2 py-0.5 rounded">sommes</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Vous</span><span
+                                    class="text-xs font-extrabold text-teal-600 bg-teal-50 px-2 py-0.5 rounded">êtes</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Ils / Elles</span><span
+                                    class="text-xs font-extrabold text-teal-600 bg-teal-50 px-2 py-0.5 rounded">sont</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Imparfait Endings Column -->
+                    <div
+                        class="bg-gradient-to-b from-slate-50 to-pink-50/20 border border-slate-200/80 rounded-2xl p-4.5">
+                        <div class="flex items-center justify-between border-b border-pink-100/60 pb-3 mb-3.5">
+                            <div>
+                                <h4 class="font-bold text-pink-950 text-sm">L'imparfait Endings</h4>
+                                <span
+                                    class="bg-pink-500/10 text-pink-600 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide block mt-1">For
+                                    Habits (chaque, souvent)</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Je</span><span
+                                    class="text-xs font-extrabold text-pink-600 bg-pink-50 px-2 py-0.5 rounded">-ais</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Tu</span><span
+                                    class="text-xs font-extrabold text-pink-600 bg-pink-50 px-2 py-0.5 rounded">-ais</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Il / Elle</span><span
+                                    class="text-xs font-extrabold text-pink-600 bg-pink-50 px-2 py-0.5 rounded">-ait</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Nous</span><span
+                                    class="text-xs font-extrabold text-pink-600 bg-pink-50 px-2 py-0.5 rounded">-ions</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Vous</span><span
+                                    class="text-xs font-extrabold text-pink-600 bg-pink-50 px-2 py-0.5 rounded">-iez</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Ils / Elles</span><span
+                                    class="text-xs font-extrabold text-pink-600 bg-pink-50 px-2 py-0.5 rounded">-aient</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Futur Simple Column -->
+                    <div
+                        class="bg-gradient-to-b from-slate-50 to-amber-50/20 border border-slate-200/80 rounded-2xl p-4.5">
+                        <div class="flex items-center justify-between border-b border-amber-100/60 pb-3 mb-3.5">
+                            <div>
+                                <h4 class="font-bold text-amber-950 text-sm">Futur Simple Endings</h4>
+                                <span
+                                    class="bg-amber-500/10 text-amber-600 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide block mt-1">Add
+                                    to Infinitive (demain)</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Je</span><span
+                                    class="text-xs font-extrabold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">-ai</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Tu</span><span
+                                    class="text-xs font-extrabold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">-as</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Il / Elle</span><span
+                                    class="text-xs font-extrabold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">-a</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Nous</span><span
+                                    class="text-xs font-extrabold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">-ons</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Vous</span><span
+                                    class="text-xs font-extrabold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">-ez</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center bg-white py-2 px-3 rounded-xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Ils / Elles</span><span
+                                    class="text-xs font-extrabold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">-ont</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-nav for grammar quiz categories -->
+            <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200 mb-6">
+                <button onclick="switchGrammarQuiz('tenses_mixed')" id="btn-g-tenses_mixed"
+                    class="g-tab-btn flex-1 px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all">Mixed
+                    Tenses (10 Qs)</button>
+                <button onclick="switchGrammarQuiz('tenses_pc')" id="btn-g-tenses_pc"
+                    class="g-tab-btn flex-1 px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all">Passé
+                    Composé (10 Qs)</button>
+                <button onclick="switchGrammarQuiz('pronouns')" id="btn-g-pronouns"
+                    class="g-tab-btn flex-1 px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all">COD & COI
+                    (10 Qs)</button>
+                <button onclick="switchGrammarQuiz('relatives')" id="btn-g-relatives"
+                    class="g-tab-btn flex-1 px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all">Relatives
+                    (10 Qs)</button>
+            </div>
+
+            <!-- Active Grammar Quiz Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="grammar-quiz-container"></div>
+        </section>
+
+        <!-- TOPIC 6: TRANSLATION -->
+        <section id="tab-topic6" class="tab-content hidden animate-fade-in">
+            <div class="bg-emerald-900 rounded-2xl shadow-sm p-6 mb-8 border border-emerald-800 text-white">
+                <h2 class="text-2xl font-bold text-white mb-2">Topic 4: Traduction (Translation Practice - 20 Sentences)
+                </h2>
+                <p class="text-emerald-200">Practice translation between French and English. Type your answer and check
+                    it instantly to view structures, explanations, and audio playback.</p>
+            </div>
+
+            <!-- Toggle translation direction -->
+            <div class="flex gap-2 bg-slate-100 p-1 rounded-2xl border border-slate-200 mb-8 max-w-md mx-auto">
+                <button onclick="switchTranslationDirection('fr_to_en')" id="btn-trans-fr_to_en"
+                    class="trans-dir-btn flex-1 px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all">French
+                    ➔ English</button>
+                <button onclick="switchTranslationDirection('en_to_fr')" id="btn-trans-en_to_fr"
+                    class="trans-dir-btn flex-1 px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all">English
+                    ➔ French</button>
+            </div>
+
+            <!-- Translation Cards Container -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="translation-cards-container"></div>
+        </section>
+
+        <!-- TOPIC 4: CIVILISATION -->
+        <section id="tab-topic4" class="tab-content hidden animate-fade-in">
+            <div class="bg-fuchsia-900 rounded-2xl shadow-sm p-6 mb-8 border border-fuchsia-800 text-white">
+                <h2 class="text-2xl font-bold text-white mb-2">Topic 5: Culture & Civilisation (Quick-Fire Cards)</h2>
+                <p class="text-fuchsia-200">Flip through these cards to master the essential French culture facts. Click
+                    to reveal the answer and listen to correct pronunciations.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="civ-container"></div>
+        </section>
+
+        <!-- TOPIC 5: READING -->
+        <section id="tab-topic5" class="tab-content hidden animate-fade-in">
+            <div class="bg-sky-900 rounded-2xl shadow-sm p-6 mb-8 border border-sky-800 text-white">
+                <h2 class="text-2xl font-bold text-white mb-2">Topic 6: Compréhension Écrite (Niveau A1)</h2>
+                <p class="text-sky-200"><strong>Cheat Sheet Strategy:</strong> Spot the main verb or noun in the
+                    question, type it into the scanner, and copy the matching highlighted sentence directly for full
+                    marks!</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 border-2 border-slate-200">
+                <h3 class="text-xl font-bold text-slate-800 mb-6 border-b-2 border-slate-100 pb-2">Interactive Keyword
+                    Scanner</h3>
+
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <!-- Left Column: Reading Passage -->
+                    <div class="flex-1">
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 text-lg leading-relaxed font-medium text-slate-700 select-none h-full"
+                            id="reading-text">
+                            <span id="sentence-0" class="transition-all duration-300">Paul habite dans une petite ville
+                                en France.</span>
+                            <span id="sentence-1" class="transition-all duration-300">Il vit avec ses parents et sa
+                                sœur.</span>
+                            <span id="sentence-2" class="transition-all duration-300">Chaque matin, il se lève à sept
+                                heures et va à l’école en bus.</span>
+                            <span id="sentence-3" class="transition-all duration-300">À l’école, il aime le français et
+                                le sport.</span>
+                            <span id="sentence-4" class="transition-all duration-300">Après les cours, il joue au
+                                football avec ses amis.</span>
+                            <span id="sentence-5" class="transition-all duration-300">Le soir, sa famille mange ensemble
+                                et regarde la télévision.</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Questions -->
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap gap-2 mb-5" id="reading-nav-pills"></div>
+
+                            <div class="bg-sky-50 border border-sky-200 rounded-xl p-5 mb-5 shadow-sm">
+                                <p class="text-xs font-bold text-sky-700 uppercase tracking-wider mb-1"
+                                    id="reading-q-label">Exam Question 1</p>
+                                <p class="text-lg font-bold text-slate-900" id="reading-q-text"></p>
+                                <p class="text-xs text-slate-500 mt-1 italic" id="reading-q-trans"></p>
+                            </div>
+
+                            <div class="space-y-4">
+                                <p class="text-sm font-semibold text-slate-700">1. Spot the main verb/keyword in the
+                                    question above.</p>
+                                <div class="flex gap-2">
+                                    <input type="text" id="keyword-input" placeholder="Type keyword here..."
+                                        class="flex-1 p-3 border-2 border-slate-300 rounded-xl outline-none focus:border-sky-500 font-semibold text-sm">
+                                    <button onclick="scanText()"
+                                        class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-5 rounded-xl transition shadow-md active:scale-95 text-sm">Scan
+                                        Text</button>
+                                </div>
+                                <div id="scan-feedback-box" class="hidden p-4 rounded-xl text-sm border mt-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 border-t border-slate-800/80 text-slate-400 py-6 mt-16 text-center text-xs">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p class="font-medium">© 2026 French Semester IV Mastery Portal. All Rights Reserved.</p>
+            <p class="font-semibold text-slate-300">Created with ❤️ by <span
+                    class="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent font-bold">Faizan</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-3 py-1.5 rounded-xl text-xs md:text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-white hover:bg-white/5";
+            });
+            document.getElementById('btn-' + tabId).className = "tab-btn px-3 py-1.5 rounded-xl text-xs md:text-sm font-semibold transition-all duration-300 bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-md shadow-indigo-500/20";
+        }
+
+        function speakText(textToSpeak) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(textToSpeak);
+                utterance.lang = 'fr-FR';
+                utterance.rate = 0.8;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Vocabulary datasets mapped with explicit English
+        const weatherData = [
+            { id: 1, emoji: "🌞", fr: "Il y a du soleil", en: "It is sunny" },
+            { id: 2, emoji: "🌤️", fr: "Il fait beau", en: "The weather is nice" },
+            { id: 3, emoji: "🌧️", fr: "Il pleut", en: "It is raining" },
+            { id: 4, emoji: "❄️", fr: "Il neige", en: "It is snowing" },
+            { id: 5, emoji: "💨", fr: "Il y a du vent", en: "It is windy" },
+            { id: 6, emoji: "☁️", fr: "Le ciel est couvert", en: "The sky is overcast" },
+            { id: 7, emoji: "🥵", fr: "Il fait chaud", en: "It is hot" },
+            { id: 8, emoji: "🥶", fr: "Il fait froid", en: "It is cold" }
+        ];
+
+        const clothingData = [
+            { id: 1, emoji: "👖", fr: "Un pantalon", en: "Pants / Trousers" },
+            { id: 2, emoji: "👕", fr: "Un t-shirt", en: "A T-shirt" },
+            { id: 3, emoji: "👔", fr: "Une chemise", en: "A shirt" },
+            { id: 4, emoji: "🧥", fr: "Un manteau", en: "A coat" },
+            { id: 5, emoji: "🩳", fr: "Un short", en: "Shorts" },
+            { id: 6, emoji: "👗", fr: "Une robe", en: "A dress" },
+            { id: 7, emoji: "👟", fr: "Des chaussures", en: "Shoes" },
+            { id: 8, emoji: "🧤", fr: "Des gants", en: "Gloves" },
+            { id: 9, emoji: "🧣", fr: "Une écharpe", en: "A scarf" },
+            { id: 10, emoji: "🧢", fr: "Le bonnet", en: "Winter hat" }
+        ];
+
+        function renderFlashcards(dataset, targetContainerId) {
+            const container = document.getElementById(targetContainerId);
+            container.innerHTML = "";
+            dataset.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "card-flip h-44 cursor-pointer relative w-full";
+                card.innerHTML = `
+                    <div class="card-inner relative w-full h-full text-center shadow-sm rounded-xl border border-slate-200 bg-white transform transition-transform duration-500">
+                        <div class="card-front p-4 flex flex-col justify-center items-center bg-white rounded-xl">
+                            <span class="text-4xl mb-1">${item.emoji}</span>
+                            <span class="text-xs text-slate-500 font-semibold">${item.en}</span>
+                            <span class="text-[10px] text-indigo-500 uppercase font-bold mt-2">Click to reveal French</span>
+                        </div>
+                        <div class="card-back p-4 flex flex-col justify-center items-center bg-indigo-50 border border-indigo-200 rounded-xl">
+                            <span class="text-base font-bold text-indigo-900 mb-1">${item.fr}</span>
+                            <span class="text-xs text-slate-500 italic mb-3">(${item.en})</span>
+                            <button onclick="event.stopPropagation(); speakText('${item.fr}')" class="px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1 shadow-sm">🔊 Listen</button>
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click', () => card.classList.toggle('flipped'));
+                container.appendChild(card);
+            });
+        }
+
+        // --- TOPIC 1: ESSAYS DATA ---
+        const essaysData = [
+            {
+                id: "ville",
+                title: "1. Votre Ville (Your City)",
+                speakText: "J'habite à Mumbai. C'est une grande ville en Inde. C'est une ville magnifique avec beaucoup de monuments. Il y a de bons restaurants. J'aime ma ville.",
+                sentences: [
+                    { num: 1, label: "Location", fr: "J'habite à Mumbai.", en: "I live in Mumbai.", note: "Formula: J'habite + à + City." },
+                    { num: 2, label: "Scale", fr: "C'est une grande ville en Inde.", en: "It is a big city in India.", note: "Formula: C'est + une grande ville + en Inde." },
+                    { num: 3, label: "Features", fr: "C'est une ville magnifique avec beaucoup de monuments.", en: "It is a magnificent city with a lot of monuments.", note: "Formula: C'est une ville + magnifique + avec beaucoup de + monuments." },
+                    { num: 4, label: "Highlights", fr: "Il y a de bons restaurants.", en: "There are good restaurants.", note: "Formula: Il y a + de bons restaurants." },
+                    { num: 5, label: "Affection", fr: "J'aime ma ville.", en: "I love my city.", note: "Formula: J'aime + ma ville." }
+                ],
+                builderTarget: "It is a magnificent city with a lot of monuments.",
+                builderWords: [
+                    { fr: "C'est", en: "It is" }, { fr: "une", en: "a" }, { fr: "ville", en: "city" },
+                    { fr: "magnifique", en: "magnificent" }, { fr: "avec", en: "with" },
+                    { fr: "beaucoup", en: "a lot" }, { fr: "de", en: "of" }, { fr: "monuments.", en: "monuments" }
+                ]
+            },
+            {
+                id: "campagne",
+                title: "2. Votre Campagne (Your Countryside)",
+                speakText: "J'aime la campagne. C'est un endroit très calme et vert. L'air est pur et frais. Il y a des champs et des animaux. J'aime passer mes vacances à la campagne.",
+                sentences: [
+                    { num: 1, label: "Preference", fr: "J'aime la campagne.", en: "I love the countryside.", note: "Formula: J'aime + la campagne." },
+                    { num: 2, label: "Description", fr: "C'est un endroit très calme et vert.", en: "It is a very quiet and green place.", note: "Formula: C'est un endroit + très + calme et vert." },
+                    { num: 3, label: "Environment", fr: "L'air est pur et frais.", en: "The air is pure and fresh.", note: "Formula: L'air + est + pur et frais." },
+                    { num: 4, label: "Features", fr: "Il y a des champs et des animaux.", en: "There are fields and animals.", note: "Formula: Il y a + des champs + et des animaux." },
+                    { num: 5, label: "Holidays", fr: "J'aime passer mes vacances à la campagne.", en: "I like spending my holidays in the countryside.", note: "Formula: J'aime passer + mes vacances + à la campagne." }
+                ],
+                builderTarget: "It is a very quiet and green place.",
+                builderWords: [
+                    { fr: "C'est", en: "It is" }, { fr: "un", en: "a" }, { fr: "endroit", en: "place" },
+                    { fr: "très", en: "very" }, { fr: "calme", en: "quiet" }, { fr: "et", en: "and" }, { fr: "vert.", en: "green" }
+                ]
+            },
+            {
+                id: "famille",
+                title: "3. Votre Famille (Your Family)",
+                speakText: "Dans ma famille, il y a quatre personnes: mon père, ma mère, ma sœur et moi. Mon père est retraité et ma mère est professeur. Ma sœur est médecin. Nous habitons à Mumbai. J'aime ma famille.",
+                sentences: [
+                    { num: 1, label: "Intro", fr: "Dans ma famille, il y a quatre personnes: mon père, ma mère, ma sœur et moi.", en: "In my family, there are four people: my father, my mother, my sister, and me.", note: "Formula: Dans ma famille + il y a + numbers + personnes." },
+                    { num: 2, label: "Parents", fr: "Mon père est retraité et ma mère est professeur.", en: "My father is retired and my mother is a teacher.", note: "Note: No article 'un/une' before occupations! Say 'est professeur'." },
+                    { num: 3, label: "Sister", fr: "Ma sœur est médecin.", en: "My sister is a doctor.", note: "Note: Same rule: Say 'est médecin'." },
+                    { num: 4, label: "Residence", fr: "Nous habitons à Mumbai.", en: "We live in Mumbai.", note: "Formula: Nous habitons + à + City." },
+                    { num: 5, label: "Love", fr: "J'aime ma famille.", en: "I love my family.", note: "Formula: J'aime + ma famille." }
+                ],
+                builderTarget: "In my family, there are four people:",
+                builderWords: [
+                    { fr: "Dans", en: "In" }, { fr: "ma", en: "my" }, { fr: "famille,", en: "family" },
+                    { fr: "il", en: "there" }, { fr: "y", en: "are (1)" }, { fr: "a", en: "are (2)" },
+                    { fr: "quatre", en: "four" }, { fr: "personnes:", en: "people" }
+                ]
+            },
+            {
+                id: "ecole",
+                title: "4. Votre École/Université (Your School/University)",
+                speakText: "J'étudie dans une grande université. Le campus est très moderne et propre. Les professeurs sont très gentils et intelligents. J'ai beaucoup d'amis ici. J'aime mon université.",
+                sentences: [
+                    { num: 1, label: "Status", fr: "J'étudie dans une grande université.", en: "I study in a big university.", note: "Formula: J'étudie + dans + une grande université." },
+                    { num: 2, label: "Campus", fr: "Le campus est très moderne et propre.", en: "The campus is very modern and clean.", note: "Formula: Le campus + est + adjectives." },
+                    { num: 3, label: "Faculty", fr: "Les professeurs sont très gentils et intelligents.", en: "The teachers are very kind and intelligent.", note: "Note: Plural adjectives agree in gender and number." },
+                    { num: 4, label: "Friends", fr: "J'ai beaucoup d'amis ici.", en: "I have many friends here.", note: "Formula: J'ai beaucoup de + noun + ici." },
+                    { num: 5, label: "Love", fr: "J'aime mon université.", en: "I love my university.", note: "Formula: J'aime + mon université." }
+                ],
+                builderTarget: "The campus is very modern and clean.",
+                builderWords: [
+                    { fr: "Le", en: "The" }, { fr: "campus", en: "campus" }, { fr: "est", en: "is" },
+                    { fr: "très", en: "very" }, { fr: "moderne", en: "modern" }, { fr: "et", en: "and" }, { fr: "propre.", en: "clean" }
+                ]
+            },
+            {
+                id: "ami",
+                title: "5. Votre Meilleur Ami (Your Best Friend)",
+                speakText: "Mon meilleur ami s'appelle Nicolas. Il est très sympathique et intelligent. Il aime faire du sport et voyager. Nous étudions ensemble à l'université. C'est un ami fidèle.",
+                sentences: [
+                    { num: 1, label: "Name", fr: "Mon meilleur ami s'appelle Nicolas.", en: "My best friend is named Nicolas.", note: "Formula: Mon meilleur ami + s'appelle + Name." },
+                    { num: 2, label: "Traits", fr: "Il est très sympathique et intelligent.", en: "He is very friendly and intelligent.", note: "Formula: Il + est + adjectives." },
+                    { num: 3, label: "Interests", fr: "Il aime faire du sport et voyager.", en: "He likes doing sports and traveling.", note: "Formula: Il aime + infinitives." },
+                    { num: 4, label: "Studies", fr: "Nous étudions ensemble à l'université.", en: "We study together at university.", note: "Formula: Nous étudions + ensemble + à l'université." },
+                    { num: 5, label: "Loyalty", fr: "C'est un ami fidèle.", en: "He is a loyal friend.", note: "Formula: C'est + un ami fidèle." }
+                ],
+                builderTarget: "He is very friendly and intelligent.",
+                builderWords: [
+                    { fr: "Il", en: "He" }, { fr: "est", en: "is" }, { fr: "très", en: "very" },
+                    { fr: "sympathique", en: "friendly" }, { fr: "et", en: "and" }, { fr: "intelligent.", en: "intelligent" }
+                ]
+            },
+            {
+                id: "journee",
+                title: "6. Votre Journée Habituelle (Daily Routine)",
+                speakText: "Je me lève à sept heures du matin. Je prends mon petit-déjeuner et je vais en cours. L'après-midi, j'étudie à la bibliothèque. Le soir, je fais du sport et je me repose. Je me couche à onze heures.",
+                sentences: [
+                    { num: 1, label: "Morning", fr: "Je me lève à sept heures du matin.", en: "I get up at seven o'clock in the morning.", note: "Formula: Je me lève + à + time + du matin." },
+                    { num: 2, label: "Routine", fr: "Je prends mon petit-déjeuner et je vais en cours.", en: "I have my breakfast and go to class.", note: "Note: Uses verbs 'prendre' and 'aller'." },
+                    { num: 3, label: "Afternoon", fr: "L'après-midi, j'étudie à la bibliothèque.", en: "In the afternoon, I study in the library.", note: "Formula: L'après-midi + action." },
+                    { num: 4, label: "Evening", fr: "Le soir, je fais du sport et je me repose.", en: "In the evening, I do sports and rest.", note: "Note: 'Se reposer' is a reflexive verb." },
+                    { num: 5, label: "Night", fr: "Je me couche à onze heures.", en: "I go to bed at eleven o'clock.", note: "Formula: Je me couche + à + time." }
+                ],
+                builderTarget: "I get up at seven o'clock in the morning.",
+                builderWords: [
+                    { fr: "Je", en: "I" }, { fr: "me", en: "myself" }, { fr: "lève", en: "get up" },
+                    { fr: "à", en: "at" }, { fr: "sept", en: "seven" }, { fr: "heures", en: "o'clock" },
+                    { fr: "du", en: "of the" }, { fr: "matin.", en: "morning" }
+                ]
+            },
+            {
+                id: "maison",
+                title: "7. Votre Maison (Your House)",
+                speakText: "J'habite dans une jolie maison. Il y a un grand salon et une cuisine moderne. J'ai ma propre chambre avec un bureau. Dehors, il y a un petit jardin avec des fleurs. Je me sens très bien chez moi.",
+                sentences: [
+                    { num: 1, label: "Overview", fr: "J'habite dans une jolie maison.", en: "I live in a pretty house.", note: "Formula: J'habite dans + une jolie maison." },
+                    { num: 2, label: "Rooms", fr: "Il y a un grand salon et une cuisine moderne.", en: "There is a large living room and a modern kitchen.", note: "Note: Adjective placement (grand before, moderne after)." },
+                    { num: 3, label: "Bedroom", fr: "J'ai ma propre chambre avec un bureau.", en: "I have my own bedroom with a desk.", note: "Formula: J'ai ma propre chambre + avec + item." },
+                    { num: 4, label: "Garden", fr: "Dehors, il y a un petit jardin avec des fleurs.", en: "Outside, there is a small garden with flowers.", note: "Formula: Dehors, il y a + garden." },
+                    { num: 5, label: "Feeling", fr: "Je me sens très bien chez moi.", en: "I feel very good at home.", note: "Formula: Je me sens + très bien + chez moi." }
+                ],
+                builderTarget: "There is a large living room and a modern kitchen.",
+                builderWords: [
+                    { fr: "Il", en: "There" }, { fr: "y", en: "are (1)" }, { fr: "a", en: "are (2)" },
+                    { fr: "un", en: "a" }, { fr: "grand", en: "large" }, { fr: "salon", en: "living room" },
+                    { fr: "et", en: "and" }, { fr: "une", en: "a" }, { fr: "cuisine", en: "kitchen" }, { fr: "moderne.", en: "modern" }
+                ]
+            },
+            {
+                id: "loisirs",
+                title: "8. Vos Loisirs (Your Hobbies)",
+                speakText: "Pendant mon temps libre, j'aime lire des livres. J'adore aussi écouter de la musique et jouer au football. Le week-end, je sors souvent avec mes amis. Les loisirs m'aident à me détendre.",
+                sentences: [
+                    { num: 1, label: "Intro", fr: "Pendant mon temps libre, j'aime lire des livres.", en: "During my free time, I like reading books.", note: "Formula: Pendant mon temps libre + action." },
+                    { num: 2, label: "Sports", fr: "J'adore aussi écouter de la musique et jouer au football.", en: "I also love listening to music and playing football.", note: "Note: 'jouer au' + masculine sport." },
+                    { num: 3, label: "Weekend", fr: "Le week-end, je sors souvent avec mes amis.", en: "On weekends, I often go out with my friends.", note: "Formula: Le week-end + action." },
+                    { num: 4, label: "Relaxation", fr: "Les loisirs m'aident à me détendre.", en: "Hobbies help me to relax.", note: "Formula: Hobbies + m'aident à + relax." }
+                ],
+                builderTarget: "During my free time, I like reading books.",
+                builderWords: [
+                    { fr: "Pendant", en: "During" }, { fr: "mon", en: "my" }, { fr: "temps", en: "time" },
+                    { fr: "libre,", en: "free" }, { fr: "j'aime", en: "I like" }, { fr: "lire", en: "reading" },
+                    { fr: "des", en: "some" }, { fr: "livres.", en: "books" }
+                ]
+            },
+            {
+                id: "restaurant",
+                title: "9. Votre Restaurant Préféré (Favorite Restaurant)",
+                speakText: "Mon restaurant préféré s'appelle Le Gourmet. Il sert une cuisine délicieuse avec des plats traditionnels. Les serveurs sont polis et l'ambiance est chaleureuse. Les prix sont très raisonnables. Je recommande ce restaurant à tout le monde.",
+                sentences: [
+                    { num: 1, label: "Name", fr: "Mon restaurant préféré s'appelle Le Gourmet.", en: "My favorite restaurant is called Le Gourmet.", note: "Formula: Mon restaurant préféré + s'appelle + Name." },
+                    { num: 2, label: "Cuisine", fr: "Il sert une cuisine délicieuse avec des plats traditionnels.", en: "It serves delicious cuisine with traditional dishes.", note: "Note: Adjectives agree in gender and number." },
+                    { num: 3, label: "Service", fr: "Les serveurs sont polis et l'ambiance est chaleureuse.", en: "Les serveurs sont + adjectives." },
+                    { num: 4, label: "Price", fr: "Les prix sont très raisonnables.", en: "The prices are very reasonable.", note: "Formula: Les prix sont + adjectives." },
+                    { num: 5, label: "Recommend", fr: "Je recommande ce restaurant à tout le monde.", en: "I recommend this restaurant to everyone.", note: "Formula: Je recommande + ce restaurant + à tout le monde." }
+                ],
+                builderTarget: "The prices are very reasonable.",
+                builderWords: [
+                    { fr: "Les", en: "The" }, { fr: "prix", en: "prices" }, { fr: "sont", en: "are" },
+                    { fr: "très", en: "very" }, { fr: "raisonnables.", en: "reasonable" }
+                ]
+            },
+            {
+                id: "apprendre",
+                title: "10. Pourquoi apprenez-vous le français ? (Why Learn French?)",
+                speakText: "J'apprends le français parce que c'est une belle langue. Je veux voyager en France et parler avec les habitants. Cette langue est aussi importante pour ma carrière future. J'aime découvrir la culture française. C'est un défi passionnant pour moi.",
+                sentences: [
+                    { num: 1, label: "Reason", fr: "J'apprends le français parce que c'est une belle langue.", en: "I am learning French because it is a beautiful language.", note: "Formula: J'apprends le français + parce que + reason." },
+                    { num: 2, label: "Goal", fr: "Je veux voyager en France et parler avec les habitants.", en: "I want to travel to France and speak with the locals.", note: "Formula: Je veux + infinitives." },
+                    { num: 3, label: "Career", fr: "Cette langue est aussi importante pour ma carrière future.", en: "This language is also important for my future career.", note: "Note: 'carrière future' (feminine agreement)." },
+                    { num: 4, label: "Culture", fr: "J'aime découvrir la culture française.", en: "I love discovering French culture.", note: "Formula: J'aime + infinitive + culture." },
+                    { num: 5, label: "Feeling", fr: "C'est un défi passionnant pour moi.", en: "It is an exciting challenge for me.", note: "Formula: C'est + un défi + pour moi." }
+                ],
+                builderTarget: "I want to travel to France and speak with the locals.",
+                builderWords: [
+                    { fr: "Je", en: "I" }, { fr: "veux", en: "want" }, { fr: "voyager", en: "to travel" },
+                    { fr: "en", en: "in" }, { fr: "France", en: "France" }, { fr: "et", en: "and" },
+                    { fr: "parler", en: "to speak" }, { fr: "avec", en: "with" }, { fr: "les", en: "the" }, { fr: "habitants.", en: "locals" }
+                ]
+            }
+        ];
+
+        let activeEssayIndex = 0;
+        let currentEssaySelection = [];
+
+        function renderEssayList() {
+            const menu = document.getElementById('essay-menu');
+            menu.innerHTML = "";
+            essaysData.forEach((essay, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-between border ${idx === activeEssayIndex
+                        ? 'bg-indigo-600 border-indigo-600 text-white shadow-md'
+                        : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                    }`;
+                btn.innerHTML = `<span>${essay.title}</span><span class="text-xs ${idx === activeEssayIndex ? 'text-indigo-200' : 'text-slate-400'}">👉</span>`;
+                btn.onclick = () => selectEssay(idx);
+                menu.appendChild(btn);
+            });
+        }
+
+        function selectEssay(idx) {
+            activeEssayIndex = idx;
+            renderEssayList();
+            renderActiveEssay();
+        }
+
+        function renderActiveEssay() {
+            const essay = essaysData[activeEssayIndex];
+            const panel = document.getElementById('active-essay-panel');
+
+            const sentencesHtml = essay.sentences.map(s => `
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <div class="flex justify-between items-center text-xs font-bold text-indigo-700 uppercase mb-1">
+                        <span>Sentence ${s.num} - ${s.label}</span>
+                        <button onclick="speakText('${s.fr.replace(/'/g, "\\'")}')" class="text-indigo-500 hover:text-indigo-700 text-xs">🔊 Listen</button>
+                    </div>
+                    <p class="text-base font-bold text-slate-900 leading-snug">${s.fr}</p>
+                    <p class="text-xs text-emerald-600 italic font-medium mt-0.5">Translation: ${s.en}</p>
+                    <p class="text-[10px] text-slate-400 mt-1 font-mono bg-white px-2 py-0.5 rounded border border-slate-100">${s.note}</p>
+                </div>
+            `).join('');
+
+            panel.innerHTML = `
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                        <div class="flex justify-between items-center mb-4 border-b pb-3">
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">${essay.title}</h3>
+                                <p class="text-xs text-slate-400 font-medium">Breakdown & Audios</p>
+                            </div>
+                            <button onclick="speakText('${essay.speakText.replace(/'/g, "\\'")}')" class="bg-indigo-100 text-indigo-700 px-3 py-1.5 rounded-lg hover:bg-indigo-200 font-bold text-xs flex items-center gap-1 transition">🔊 Speak All</button>
+                        </div>
+                        <div class="space-y-3">${sentencesHtml}</div>
+                    </div>
+
+                    <div class="bg-slate-950 text-slate-100 rounded-2xl p-5 shadow-xl border border-slate-800 flex flex-col justify-between h-fit">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                                <h3 class="text-sm font-bold text-teal-400">Sentence Builder</h3>
+                                <span class="bg-teal-500/10 text-teal-300 text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border border-teal-500/30">Level A1</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mb-2">Build this translation:</p>
+                            <p class="text-xs text-white font-bold italic bg-slate-900 border border-slate-800 p-3 rounded-lg mb-4">"${essay.builderTarget}"</p>
+                            
+                            <p class="text-[10px] text-slate-400 uppercase font-bold mb-2 tracking-wider">Your Work Area:</p>
+                            <div id="essay-slots" class="min-h-[60px] border border-dashed border-slate-700 rounded-xl p-2.5 flex flex-wrap gap-1.5 items-center bg-slate-900/50 mb-4"></div>
+
+                            <p class="text-[10px] text-slate-400 uppercase font-bold mb-2 tracking-wider">Available Blocks:</p>
+                            <div id="essay-blocks" class="flex flex-wrap gap-1.5 mb-2"></div>
+                        </div>
+                        <div>
+                            <div class="flex gap-2 mt-2">
+                                <button onclick="checkEssaySentence()" class="flex-1 bg-teal-500 hover:bg-teal-600 text-slate-950 font-bold py-2.5 px-3 rounded-xl transition text-xs active:scale-[0.98]">Verify</button>
+                                <button onclick="resetEssaySentence()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 py-2.5 px-3 rounded-xl transition text-xs active:scale-[0.98]">Reset</button>
+                            </div>
+                            <p id="essay-feedback" class="mt-3 text-center font-bold text-xs h-4"></p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            initActiveSentenceBuilder();
+        }
+
+        function initActiveSentenceBuilder() {
+            currentEssaySelection = [];
+            const essay = essaysData[activeEssayIndex];
+            const blocksContainer = document.getElementById('essay-blocks');
+            const slotsContainer = document.getElementById('essay-slots');
+
+            blocksContainer.innerHTML = '';
+            slotsContainer.innerHTML = '';
+
+            const shuffled = [...essay.builderWords].sort(() => Math.random() - 0.5);
+            shuffled.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = "bg-slate-900 hover:bg-slate-800 text-slate-100 px-2.5 py-1.5 rounded-lg text-left border border-slate-800 transition active:scale-95 flex flex-col min-w-[60px]";
+                btn.innerHTML = `<span class="font-bold text-xs text-teal-400">${item.fr}</span><span class="text-[8px] text-slate-400 font-medium">${item.en}</span>`;
+                btn.onclick = () => {
+                    currentEssaySelection.push(item.fr);
+                    btn.classList.add('opacity-20', 'pointer-events-none');
+                    const slot = document.createElement('span');
+                    slot.className = "bg-teal-500/10 text-teal-300 border border-teal-500/30 px-2 py-0.5 rounded text-xs font-semibold";
+                    slot.innerText = item.fr;
+                    slotsContainer.appendChild(slot);
+                };
+                blocksContainer.appendChild(btn);
+            });
+        }
+
+        function checkEssaySentence() {
+            const essay = essaysData[activeEssayIndex];
+            const target = essay.builderWords.map(i => i.fr);
+            const fb = document.getElementById('essay-feedback');
+
+            if (currentEssaySelection.length === 0) {
+                fb.innerText = "⚠️ Click some blocks first!";
+                fb.className = "text-center font-bold text-amber-400 text-xs";
+                return;
+            }
+
+            if (JSON.stringify(currentEssaySelection) === JSON.stringify(target)) {
+                fb.innerText = "🏆 Correct word order matches perfectly!";
+                fb.className = "text-center font-bold text-green-400 text-xs";
+                const cleanTextStr = essay.builderWords.map(i => i.fr).join(" ").replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?]/g, "");
+                speakText(cleanTextStr);
+            } else {
+                fb.innerText = "❌ Incorrect sequence. Click Reset to start again.";
+                fb.className = "text-center font-bold text-rose-400 text-xs";
+            }
+        }
+
+        function resetEssaySentence() {
+            initActiveSentenceBuilder();
+            document.getElementById('essay-feedback').innerText = "";
+        }
+
+        // --- TOPIC 2: VOCABULARY DATA & GAME ---
+        const vocabQuizData = [
+            { category: "Transport", question: "Regardez l’image et identifiez le moyen de transport.", emoji: "🚄", options: [{ text: "Un train", correct: true }, { text: "Une voiture", correct: false }, { text: "Un vélo", correct: false }], en: "Means of transport -> A train", hint: "Runs on steel tracks." },
+            { category: "Fruit", question: "Regardez l’image et nommez le fruit.", emoji: "🍎", options: [{ text: "Une pomme", correct: true }, { text: "Une banane", correct: false }, { text: "Une orange", correct: false }], en: "Fruit -> An apple", hint: "Crisp, sweet or tart." },
+            { category: "Météo", question: "Regardez l’image et décrivez la météo.", emoji: "🌧️", options: [{ text: "Il fait beau", correct: false }, { text: "Il pleut", correct: true }, { text: "Il neige", correct: false }], en: "Weather -> It is raining", hint: "Water droplets falling." },
+            { category: "Monument", question: "Regardez l’image et identifiez le monument.", emoji: "🗼", options: [{ text: "La tour Eiffel", correct: true }, { text: "L'Arc de Triomphe", correct: false }, { text: "Le Louvre", correct: false }], en: "Monument -> The Eiffel Tower", hint: "Parisian iron landmark." },
+            { category: "Profession", question: "Regardez l’image et nommez la profession.", emoji: "🩺", options: [{ text: "Un médecin", correct: true }, { text: "Un professeur", correct: false }, { text: "Un ingénieur", correct: false }], en: "Profession -> A doctor", hint: "Heals sick patients." },
+            { category: "Animal", question: "Regardez l’image et identifiez l’animal.", emoji: "🐕", options: [{ text: "Un chat", correct: false }, { text: "Un chien", correct: true }, { text: "Un oiseau", correct: false }], en: "Animal -> A dog", hint: "Loyal canine friend." },
+            { category: "Maison", question: "Regardez l’image et décrivez la pièce de la maison.", emoji: "🍳", options: [{ text: "La cuisine", correct: true }, { text: "Le salon", correct: false }, { text: "La chambre", correct: false }], en: "Room of the house -> The kitchen", hint: "Place of cooking meals." },
+            { category: "Vêtement", question: "Regardez l’image et identifiez le vêtement.", emoji: "👖", options: [{ text: "Un pantalon", correct: true }, { text: "Une robe", correct: false }, { text: "Une chemise", correct: false }], en: "Clothing -> Pants / Trousers", hint: "Covers legs from waist down." },
+            { category: "Sport", question: "Regardez l’image et dites l’activité sportive.", emoji: "⚽", options: [{ text: "Le tennis", correct: false }, { text: "Le football", correct: true }, { text: "La natation", correct: false }], en: "Sports activity -> Football / Soccer", hint: "Kicking a round ball." },
+            { category: "Action", question: "Regardez l’image et décrivez l’action de la personne.", emoji: "📖", options: [{ text: "Manger", correct: false }, { text: "Lire", correct: true }, { text: "Dormir", correct: false }], en: "Action -> Reading", hint: "Looking at text to understand." }
+        ];
+
+        let activeVocabQuizIndex = 0;
+
+        function renderVocabQuizNav() {
+            const container = document.getElementById('vocab-quiz-nav');
+            container.innerHTML = "";
+            vocabQuizData.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-2.5 rounded-xl font-bold text-xs transition-all flex items-center justify-between border ${idx === activeVocabQuizIndex
+                        ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm'
+                        : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                    }`;
+                btn.innerHTML = `<span>Q${idx + 1}: ${item.category}</span><span class="text-base">${item.emoji}</span>`;
+                btn.onclick = () => selectVocabQuiz(idx);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectVocabQuiz(idx) {
+            activeVocabQuizIndex = idx;
+            renderVocabQuizNav();
+            renderVocabQuizCard();
+        }
+
+        function renderVocabQuizCard() {
+            const item = vocabQuizData[activeVocabQuizIndex];
+            const container = document.getElementById('vocab-quiz-card');
+
+            const optionsHtml = item.options.map(opt => `
+                <button onclick="handleVocabQuizAnswer(this, ${opt.correct}, '${item.en.replace(/'/g, "\\'")}')" class="w-full text-left p-3 border-2 border-slate-200 bg-white rounded-xl font-bold text-slate-700 hover:border-indigo-400 hover:bg-indigo-50 transition active:scale-95 flex justify-between items-center text-sm">
+                    <span>${opt.text}</span>
+                    <span class="text-xs text-slate-300 font-normal">Choose</span>
+                </button>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="flex-grow flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center border-b border-slate-200 pb-2 mb-3">
+                            <div>
+                                <span class="bg-indigo-100 text-indigo-800 text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border border-indigo-200">${item.category}</span>
+                                <h4 class="text-sm font-bold text-slate-800 mt-1">${item.question}</h4>
+                            </div>
+                            <span class="text-[9px] text-slate-400 font-semibold">Q${activeVocabQuizIndex + 1}/10</span>
+                        </div>
+                        
+                        <div class="flex flex-col md:flex-row gap-5 items-center mb-4">
+                            <div class="w-20 h-20 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-4xl shadow-xs">
+                                ${item.emoji}
+                            </div>
+                            <div class="flex-1 w-full space-y-2">
+                                ${optionsHtml}
+                            </div>
+                        </div>
+                    </div>
+                    <div id="vocab-quiz-feedback" class="hidden p-3.5 rounded-xl text-xs border mt-2"></div>
+                </div>
+            `;
+        }
+
+        window.handleVocabQuizAnswer = function (btn, isCorrect, explanation) {
+            const siblings = btn.parentElement.children;
+            for (let sibling of siblings) {
+                sibling.className = "w-full text-left p-3 border-2 border-slate-200 bg-white rounded-xl font-bold text-slate-700 opacity-40 pointer-events-none flex justify-between items-center text-sm";
+            }
+            btn.className = `w-full text-left p-3 border-2 rounded-xl font-bold flex justify-between items-center text-sm ${isCorrect ? 'bg-green-50 border-green-500 text-green-900 shadow-inner' : 'bg-red-50 border-red-500 text-red-900 shadow-inner'
+                }`;
+
+            const textSpan = btn.firstElementChild.innerText;
+            if (isCorrect) {
+                btn.innerHTML = `<span>✅ ${textSpan}</span><button onclick="event.stopPropagation(); speakText('${textSpan.replace(/'/g, "\\'")}')" class="px-2 py-0.5 bg-green-600 text-white rounded text-[10px] font-bold">🔊 Speak</button>`;
+            } else {
+                btn.innerHTML = `<span>❌ ${textSpan}</span>`;
+            }
+
+            const fb = document.getElementById('vocab-quiz-feedback');
+            fb.classList.remove('hidden', 'bg-red-50', 'border-red-200', 'bg-green-50', 'border-green-200');
+            if (isCorrect) {
+                fb.classList.add('bg-green-50', 'border-green-200');
+                fb.innerHTML = `<p class="text-green-800 font-bold mb-0.5">✅ Correct!</p><p class="text-slate-700 font-medium">${explanation}</p>`;
+            } else {
+                fb.classList.add('bg-red-50', 'border-red-200');
+                fb.innerHTML = `<p class="text-red-800 font-bold mb-0.5">❌ Incorrect.</p><p class="text-slate-700 font-medium">Check the visual visual clue and match with correct French word.</p>`;
+            }
+            fb.classList.remove('hidden');
+        };
+
+        // --- TOPIC 3: GRAMMAR DATA ---
+        const grammarData = {
+            tenses_mixed: [
+                { q: "Ils ________________________ une lettre demain. (envoyer) – futur simple", options: [{ text: "envoyent", correct: false }, { text: "enverront", correct: true }], en: "They will send a letter tomorrow.", rule: "Envoyer has irregular stem 'enverr-'. Ils ending is '-ont' (enverront)." },
+                { q: "Nous ________________________ le train ce soir. (prendre) – futur simple", options: [{ text: "prendrons", correct: true }, { text: "prendons", correct: false }], en: "We will take the train this evening.", rule: "prendre (futur simple): Drop final 'e' from infinitive and add 'nous' ending '-ons' (prendrons)." },
+                { q: "Tu ________________________ à la fête samedi. (venir) – futur simple", options: [{ text: "viendras", correct: true }, { text: "viens", correct: false }], en: "You will come to the party on Saturday.", rule: "venir has irregular stem 'viendr-'. Tu ending is '-as' (viendras)." },
+                { q: "Elles ________________________ beaucoup de devoirs. (avoir) – l'imparfait", options: [{ text: "ont eu", correct: false }, { text: "avaient", correct: true }], en: "They had a lot of homework.", rule: "avoir (imparfait): Stem is 'av-' + elles ending '-aient' (avaient)." },
+                { q: "Je ________________________ au tennis chaque dimanche. (jouer) – l'imparfait", options: [{ text: "ai joué", correct: false }, { text: "jouais", correct: true }], en: "I played tennis every Sunday.", rule: "Habit markers like 'chaque' indicate imparfait (-ais ending) -> 'jouais'." },
+                { q: "Vous ________________________ très gentils avec nous. (être) – l'imparfait", options: [{ text: "étiez", correct: true }, { text: "êtes", correct: false }], en: "You were very kind to us.", rule: "être (imparfait): Stem is 'ét-' + vous ending '-iez' (étiez)." },
+                { q: "Dès qu’il ________________________, il est parti. (finir) – présent", options: [{ text: "finit", correct: true }, { text: "finissait", correct: false }], en: "As soon as he finishes, he left.", rule: "finir (present): 'il' form is 'finit'." },
+                { q: "Dès que nous ________________________, nous mangeons. (arriver) – présent", options: [{ text: "arrivons", correct: true }, { text: "arrivions", correct: false }], en: "As soon as we arrive, we eat.", rule: "arriver (present): 'nous' form is 'arrivons'." },
+                { q: "Après les cours, ils ________________________ souvent. (se reposer) – présent", options: [{ text: "se reposent", correct: true }, { text: "se reposaient", correct: false }], en: "After class, they often rest.", rule: "se reposer (present): Pronominal pronoun 'se' + 'ils' ending '-ent' (se reposent)." },
+                { q: "Après le dîner, je ________________________ la télévision. (regarder) – présent", options: [{ text: "regarde", correct: true }, { text: "regardais", correct: false }], en: "After dinner, I watch television.", rule: "regarder (present): 'je' form is 'regarde'." }
+            ],
+            tenses_pc: [
+                { q: "Je ________________________ au marché. (aller)", options: [{ text: "ai allé", correct: false }, { text: "suis allé", correct: true }], en: "I went to the market.", rule: "Aller is a motion verb (Vandertramp), uses auxiliary 'être' -> 'suis allé'." },
+                { q: "Nous ________________________ une pizza. (manger)", options: [{ text: "avons mangé", correct: true }, { text: "sommes mangés", correct: false }], en: "We ate a pizza.", rule: "Manger is transitve, uses auxiliary 'avoir' -> 'avons mangé'." },
+                { q: "Elle ________________________ ses devoirs. (finir)", options: [{ text: "a fini", correct: true }, { text: "est finie", correct: false }], en: "She finished her homework.", rule: "Finir uses auxiliary 'avoir' -> 'a fini'." },
+                { q: "Ils ________________________ un film. (regarder)", options: [{ text: "ont regardé", correct: true }, { text: "sont regardés", correct: false }], en: "They watched a movie.", rule: "Regarder uses auxiliary 'avoir' -> 'ont regardé'." },
+                { q: "Tu ________________________ à Marie. (téléphoner)", options: [{ text: "es téléphoné", correct: false }, { text: "as téléphoné", correct: true }], en: "You called Marie.", rule: "Téléphoner uses auxiliary 'avoir' -> 'as téléphoné'." },
+                { q: "Vous ________________________ le train. (prendre)", options: [{ text: "avez pris", correct: true }, { text: "êtes pris", correct: false }], en: "You took the train.", rule: "prendre (passé composé): Irregular past participle is 'pris' -> 'avez pris'." },
+                { q: "Elles ________________________ en France. (arriver)", options: [{ text: "sont arrivées", correct: true }, { text: "ont arrivé", correct: false }], en: "They arrived in France.", rule: "Arriver uses auxiliary 'être' + agreements (feminine plural '-es') -> 'sont arrivées'." },
+                { q: "Il ________________________ un gâteau. (faire)", options: [{ text: "a fait", correct: true }, { text: "est fait", correct: false }], en: "He made a cake.", rule: "faire (passé composé): Irregular past participle is 'fait' -> 'a fait'." },
+                { q: "Nous ________________________ nos amis. (voir)", options: [{ text: "avons vu", correct: true }, { text: "sommes vus", correct: false }], en: "We saw our friends.", rule: "voir (passé composé): Irregular past participle is 'vu' -> 'avons vu'." },
+                { q: "J’________________________ une lettre. (écrire)", options: [{ text: "ai écrit", correct: true }, { text: "suis écrit", correct: false }], en: "I wrote a letter.", rule: "écrire (passé composé): Irregular past participle is 'écrit' -> 'ai écrit'." }
+            ],
+            pronouns: [
+                { q: "Je regarde <span class='underline'>le film</span>. → Je ____ regarde.", options: [{ text: "lui", correct: false }, { text: "le", correct: true }], en: "I watch it.", rule: "le film is COD (Direct). Replace masculine singular COD with 'le'." },
+                { q: "Nous parlons <span class='underline'>à notre professeur</span>. → Nous ____ parlons.", options: [{ text: "lui", correct: true }, { text: "le", correct: false }], en: "We talk to him/her.", rule: "à notre professeur is COI (Indirect). Replace singular COI with 'lui'." },
+                { q: "Elle invite <span class='underline'>ses amis</span>. → Elle ____ invite.", options: [{ text: "leur", correct: false }, { text: "les", correct: true }], en: "She invites them.", rule: "ses amis is COD. Replace plural COD with 'les'." },
+                { q: "Tu donnes <span class='underline'>le livre</span> à Marie. → Tu ____ donnes à Marie.", options: [{ text: "le", correct: true }, { text: "lui", correct: false }], en: "You give it to Marie.", rule: "le livre is COD (Direct). Replace masculine singular COD with 'le'." },
+                { q: "Ils visitent <span class='underline'>leurs grands-parents</span>. → Ils ____ visitent.", options: [{ text: "les", correct: true }, { text: "leur", correct: false }], en: "They visit them.", rule: "leurs grands-parents is COD. Replace plural COD with 'les'." },
+                { q: "Vous téléphonez <span class='underline'>à Paul</span>. → Vous ____ téléphonez.", options: [{ text: "le", correct: false }, { text: "lui", correct: true }], en: "You call him.", rule: "à Paul is COI. Replace singular COI with 'lui'." },
+                { q: "Je prends <span class='underline'>les clés</span>. → Je ____ prends.", options: [{ text: "les", correct: true }, { text: "leur", correct: false }], en: "I take them.", rule: "les clés is COD. Replace plural COD with 'les'." },
+                { q: "Elle écrit une lettre <span class='underline'>à ses parents</span>. → Elle ____ écrit une lettre.", options: [{ text: "les", correct: false }, { text: "leur", correct: true }], en: "She writes to them.", rule: "à ses parents is COI. Replace plural COI with 'leur'." },
+                { q: "Nous écoutons <span class='underline'>la musique</span>. → Nous ____ écoutons.", options: [{ text: "la", correct: false }, { text: "l'", correct: true }], en: "We listen to it.", rule: "la musique is COD. Since the verb écoutons starts with a vowel, 'la' contracts to 'l''." },
+                { q: "Tu montres <span class='underline'>les photos</span> à tes cousins. → Tu ____ montres à tes cousins.", options: [{ text: "les", correct: true }, { text: "leur", correct: false }], en: "You show them.", rule: "les photos is COD. Replace plural COD with 'les'." }
+            ],
+            relatives: [
+                { q: "Voici le garçon _____________ parle espagnol.", options: [{ text: "qui", correct: true }, { text: "que", correct: false }], en: "Here is the boy who speaks Spanish.", rule: "Next word 'parle' is a verb. Use relative pronoun 'qui'." },
+                { q: "C’est le livre _____________ j’aime beaucoup.", options: [{ text: "qui", correct: false }, { text: "que", correct: true }], en: "It is the book that I like a lot.", rule: "Next word 'j'' is a subject pronoun. Use relative pronoun 'que'." },
+                { q: "Voilà la ville _____________ nous habitons.", options: [{ text: "que", correct: false }, { text: "où", correct: true }], en: "There is the city where we live.", rule: "The antecedent 'la ville' is a physical place. Use relative pronoun 'où'." },
+                { q: "Le film _____________ nous regardons est drôle.", options: [{ text: "que", correct: true }, { text: "qui", correct: false }], en: "The movie that we watch is funny.", rule: "Next word 'nous' is a subject. Use relative pronoun 'que'." },
+                { q: "La femme _____________ travaille ici est gentille.", options: [{ text: "qui", correct: true }, { text: "que", correct: false }], en: "The woman who works here is kind.", rule: "Next word 'travaille' is a verb. Use relative pronoun 'qui'." },
+                { q: "Voici la maison _____________ ils veulent acheter.", options: [{ text: "qui", correct: false }, { text: "qu'", correct: true }], en: "Here is the house that they want to buy.", rule: "Next word 'ils' is a subject beginning with a vowel. Use 'que' contracted to 'qu''." },
+                { q: "Le professeur _____________ enseigne le français est strict.", options: [{ text: "qui", correct: true }, { text: "que", correct: false }], en: "The teacher who teaches French is strict.", rule: "Next word 'enseigne' is a verb. Use relative pronoun 'qui'." },
+                { q: "Voilà le café _____________ nous allons souvent.", options: [{ text: "que", correct: false }, { text: "où", correct: true }], en: "There is the café where we often go.", rule: "The antecedent 'le café' is a place. Use relative pronoun 'où'." },
+                { q: "Le chien _____________ court dans le jardin est noir.", options: [{ text: "qui", correct: true }, { text: "que", correct: false }], en: "The dog that runs in the garden is black.", rule: "Next word 'court' is a verb. Use relative pronoun 'qui'." },
+                { q: "C’est le musée _____________ nous visitons demain.", options: [{ text: "que", correct: true }, { text: "où", correct: false }], en: "It is the museum that we visit tomorrow.", rule: "Next word 'nous' is a subject. Use relative pronoun 'que'." }
+            ]
+        };
+
+        let activeGrammarQuizCategory = 'tenses_mixed';
+
+        function switchGrammarQuiz(category) {
+            activeGrammarQuizCategory = category;
+            document.querySelectorAll('.g-tab-btn').forEach(btn => {
+                btn.className = "g-tab-btn flex-1 px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all text-slate-600 hover:text-slate-800 hover:bg-white/50";
+            });
+            document.getElementById('btn-g-' + category).className = "g-tab-btn flex-1 px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm";
+            renderGrammarQuizCategory();
+        }
+
+        function renderGrammarQuizCategory() {
+            const container = document.getElementById('grammar-quiz-container');
+            container.innerHTML = "";
+            const list = grammarData[activeGrammarQuizCategory];
+            list.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "bg-white p-4.5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between hover:border-slate-300 transition";
+
+                const optionsHtml = item.options.map(opt => `
+                    <button onclick="handleGrammarAnswer(this, ${opt.correct}, '${item.en.replace(/'/g, "\\'")}', '${item.rule.replace(/'/g, "\\'")}')" class="flex-1 py-2.5 px-3 border-2 border-slate-200 rounded-xl font-bold text-slate-700 text-xs hover:border-indigo-400 hover:bg-indigo-50 transition active:scale-95">
+                        ${opt.text}
+                    </button>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="mb-3.5">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Question ${index + 1}</span>
+                        </div>
+                        <p class="text-base font-bold text-slate-900 leading-relaxed">${item.q}</p>
+                    </div>
+                    <div class="flex gap-2.5 mb-3.5">${optionsHtml}</div>
+                    <div class="feedback-area hidden p-3 rounded-xl text-xs border mt-auto"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        window.handleGrammarAnswer = function (btn, isCorrect, enTrans, rule) {
+            const siblings = btn.parentElement.children;
+            for (let sibling of siblings) { sibling.className = "flex-1 py-2.5 px-3 border-2 border-slate-200 rounded-xl font-bold text-slate-700 text-xs opacity-40 pointer-events-none"; }
+            btn.className = `flex-1 py-2.5 px-3 border-2 rounded-xl font-bold text-xs ${isCorrect ? 'bg-green-50 border-green-500 text-green-900 shadow-inner' : 'bg-red-50 border-red-500 text-red-900 shadow-inner'}`;
+
+            const feedbackArea = btn.parentElement.nextElementSibling;
+            feedbackArea.classList.remove('hidden', 'bg-red-50', 'border-red-200', 'bg-green-50', 'border-green-200');
+            if (isCorrect) {
+                feedbackArea.classList.add('bg-green-50', 'border-green-200');
+                feedbackArea.innerHTML = `<p class="text-green-800 font-bold mb-0.5">✅ Correct!</p><p class="text-slate-800 italic mb-2 pb-2 border-b border-green-200/50">"${enTrans}"</p><p class="text-slate-700 leading-relaxed font-medium">💡 <strong>Recall the Rule:</strong> ${rule}</p>`;
+            } else {
+                feedbackArea.classList.add('bg-red-50', 'border-red-200');
+                feedbackArea.innerHTML = `<p class="text-red-800 font-bold mb-0.5">❌ Incorrect.</p><p class="text-slate-700 leading-relaxed font-medium">💡 <strong>Correction note:</strong> ${rule}</p>`;
+            }
+            feedbackArea.classList.remove('hidden');
+        };
+
+        // --- TOPIC 6: TRANSLATION DATA ---
+        const transToEng = [
+            { fr: "Les Français aiment boire du café le matin.", en: ["French people like to drink coffee in the morning.", "The French like to drink coffee in the morning."], help: "Les Français (The French) + aiment (like) + boire (to drink) + du café (coffee) + le matin (in the morning)." },
+            { fr: "Je joue au football avec mes amis.", en: ["I play football with my friends.", "I play soccer with my friends.", "I am playing football with my friends."], help: "Je joue (I play) + au football (football) + avec (with) + mes amis (my friends)." },
+            { fr: "Nous mangeons des croissants au petit-déjeuner.", en: ["We eat croissants for breakfast.", "We are eating croissants for breakfast."], help: "Nous mangeons (We eat) + des croissants (croissants) + au petit-déjeuner (for breakfast)." },
+            { fr: "Elle écoute de la musique française.", en: ["She listens to French music.", "She is listening to French music."], help: "Elle écoute (She listens) + de la musique française (French music)." },
+            { fr: "Les enfants regardent la télévision.", en: ["The children are watching television.", "The children watch television.", "The kids are watching TV."], help: "Les enfants (The children) + regardent (watch / are watching) + la télévision (TV)." },
+            { fr: "Il achète du fromage au marché.", en: ["He buys cheese at the market.", "He is buying cheese at the market."], help: "Il achète (He buys) + du fromage (cheese) + au marché (at the market)." },
+            { fr: "Vous aimez les fruits et les légumes.", en: ["You like fruits and vegetables.", "You like fruit and vegetables."], help: "Vous aimez (You like) + les fruits et les légumes (fruits and vegetables)." },
+            { fr: "Nous visitons Paris pendant les vacances.", en: ["We visit Paris during the holidays.", "We are visiting Paris during the vacation."], help: "Nous visitons (We visit) + Paris + pendant (during) + les vacances (holidays)." },
+            { fr: "Marie parle avec son professeur.", en: ["Marie is talking with her teacher.", "Marie talks with her teacher."], help: "Marie + parle (speaks) + avec (with) + son professeur (her teacher)." },
+            { fr: "Ils voyagent en train.", en: ["They travel by train.", "They are traveling by train."], help: "Ils (They) + voyagent (travel) + en train (by train)." }
+        ];
+
+        const transToFr = [
+            { en: "She likes French music.", fr: ["Elle aime la musique française."], help: "She (Elle) + likes (aime) + French music (la musique française)." },
+            { en: "We eat dinner at eight o’clock.", fr: ["Nous mangeons le dîner à huit heures.", "Nous dînons à huit heures."], help: "We (Nous) + eat dinner (mangeons le dîner / dînons) + at eight o'clock (à huit heures)." },
+            { en: "They visit the museum every Sunday.", fr: ["Ils visitent le musée chaque dimanche.", "Ils visitent le musée tous les dimanches."], help: "They (Ils) + visit the museum (visitent le musée) + every Sunday (chaque dimanche)." },
+            { en: "My brother drinks orange juice.", fr: ["Mon frère boit du jus d'orange."], help: "My brother (Mon frère) + drinks (boit) + orange juice (du jus d'orange)." },
+            { en: "The children are playing in the garden.", fr: ["Les enfants jouent dans le jardin."], help: "The children (Les enfants) + are playing (jouent) + in the garden (dans le jardin)." },
+            { en: "I study French at university.", fr: ["J'étudie le français à l'université.", "J’étudie le français à l’université."], help: "I (J') + study French (étudie le français) + at university (à l'université)." },
+            { en: "She buys bread from the bakery.", fr: ["Elle achète du pain à la boulangerie.", "Elle achète du pain de la boulangerie."], help: "She (Elle) + buys bread (achète du pain) + from the bakery (à la boulangerie)." },
+            { en: "We travel to France in summer.", fr: ["Nous voyageons en France en été."], help: "We (Nous) + travel to France (voyageons en France) + in summer (en été)." },
+            { en: "Nicolas watches television after dinner.", fr: ["Nicolas regarde la télévision après le dîner.", "Nicolas regarde la télé après le dîner."], help: "Nicolas + watches TV (regarde la télévision) + after dinner (après le dîner)." },
+            { en: "They love chocolates and cakes.", fr: ["Ils adorent les chocolats et les gâteaux.", "Ils aiment les chocolats et les gâteaux."], help: "They (Ils) + love (adorent/aiment) + chocolates and cakes (les chocolats et les gâteaux)." }
+        ];
+
+        let activeTranslationDirection = 'fr_to_en';
+
+        function switchTranslationDirection(dir) {
+            activeTranslationDirection = dir;
+            document.querySelectorAll('.trans-dir-btn').forEach(btn => {
+                btn.className = "trans-dir-btn flex-1 px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all text-slate-600 hover:text-slate-800 hover:bg-white/50";
+            });
+            document.getElementById('btn-trans-' + dir).className = "trans-dir-btn flex-1 px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all bg-emerald-700 text-white shadow-sm";
+            renderTranslationCards();
+        }
+
+        function renderTranslationCards() {
+            const container = document.getElementById('translation-cards-container');
+            container.innerHTML = "";
+            const dataset = activeTranslationDirection === 'fr_to_en' ? transToEng : transToFr;
+
+            dataset.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "bg-white p-4.5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between hover:border-slate-300 transition";
+
+                const promptText = activeTranslationDirection === 'fr_to_en' ? item.fr : item.en;
+                const speakButton = activeTranslationDirection === 'fr_to_en'
+                    ? `<button onclick="speakText('${item.fr.replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-indigo-600 text-xs transition">🔊 Listen</button>`
+                    : ``;
+
+                card.innerHTML = `
+                    <div class="mb-3.5">
+                        <div class="flex justify-between items-center mb-2 pb-1.5 border-b border-slate-100">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Sentence ${index + 1}</span>
+                            ${speakButton}
+                        </div>
+                        <p class="text-base font-bold text-slate-800 leading-relaxed mb-3">${promptText}</p>
+                        <div class="space-y-2">
+                            <input type="text" id="trans-input-${index}" placeholder="Type translation..." class="w-full p-2.5 border-2 border-slate-200 rounded-xl outline-none focus:border-emerald-600 font-semibold text-xs">
+                            <button onclick="checkTranslation(${index})" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-3 rounded-xl transition text-xs active:scale-[0.98]">Verify</button>
+                        </div>
+                    </div>
+                    <div id="trans-feedback-${index}" class="hidden p-3.5 rounded-xl text-xs border mt-2"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        window.checkTranslation = function (index) {
+            const inputVal = document.getElementById(`trans-input-${index}`).value.trim();
+            const feedbackArea = document.getElementById(`trans-feedback-${index}`);
+            const dataset = activeTranslationDirection === 'fr_to_en' ? transToEng : transToFr;
+            const item = dataset[index];
+
+            if (!inputVal) {
+                feedbackArea.className = "p-3 rounded-xl text-xs border bg-amber-50 border-amber-200 text-amber-800 font-bold mt-2";
+                feedbackArea.innerHTML = "⚠️ Please enter your translation first!";
+                feedbackArea.classList.remove('hidden');
+                return;
+            }
+
+            const cleanStr = (str) => str.toLowerCase()
+                .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?]/g, "")
+                .replace(/\s{2,}/g, " ")
+                .replace(/['’’]/g, "'")
+                .trim();
+
+            const normalizedInput = cleanStr(inputVal);
+            const targets = activeTranslationDirection === 'fr_to_en' ? item.en : item.fr;
+            const isCorrect = targets.some(target => cleanStr(target) === normalizedInput);
+
+            feedbackArea.classList.remove('hidden', 'bg-red-50', 'border-red-200', 'bg-green-50', 'border-green-200');
+
+            if (isCorrect) {
+                feedbackArea.classList.add('bg-green-50', 'border-green-200');
+                let innerText = `<p class="text-green-800 font-bold mb-1">✅ Correct!</p>`;
+                if (activeTranslationDirection === 'en_to_fr') {
+                    innerText += `<div class="flex justify-between items-center bg-white p-2 rounded-lg border border-green-200/50 mb-2"><span class="text-slate-800 font-bold text-xs">"${item.fr[0]}"</span><button onclick="speakText('${item.fr[0].replace(/'/g, "\\'")}')" class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-[10px] font-bold">🔊 Speak</button></div>`;
+                } else {
+                    innerText += `<p class="text-slate-800 font-bold mb-2 italic text-xs">"${item.en[0]}"</p>`;
+                }
+                innerText += `<p class="text-slate-700 font-medium">💡 <strong>Breakdown:</strong> ${item.help}</p>`;
+                feedbackArea.innerHTML = innerText;
+            } else {
+                feedbackArea.classList.add('bg-red-50', 'border-red-200');
+                let innerText = `<p class="text-red-800 font-bold mb-1">❌ Incorrect translation.</p><p class="text-slate-700 mb-1.5">Model Answer:</p>`;
+                if (activeTranslationDirection === 'en_to_fr') {
+                    innerText += `<div class="flex justify-between items-center bg-white p-2 rounded-lg border border-red-200/50 mb-2"><span class="text-slate-800 font-bold text-xs">"${item.fr[0]}"</span><button onclick="speakText('${item.fr[0].replace(/'/g, "\\'")}')" class="bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded text-[10px] font-bold">🔊 Speak</button></div>`;
+                } else {
+                    innerText += `<p class="text-slate-800 font-bold mb-2 italic text-xs">"${item.en[0]}"</p>`;
+                }
+                innerText += `<p class="text-slate-700 font-medium">💡 <strong>Breakdown:</strong> ${item.help}</p>`;
+                feedbackArea.innerHTML = innerText;
+            }
+            feedbackArea.classList.remove('hidden');
+        };
+
+        // --- TOPIC 4: CIVILISATION DATA ---
+        const civilisationData = [
+            { q: "Quelles sont les couleurs du drapeau français ?", a: "Bleu, blanc, rouge", en: "What are the colors of the French flag?", img: "https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=400&q=80" },
+            { q: "Quelle est la capitale de la France ?", a: "Paris", en: "What is the capital of France?", img: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=400&q=80" },
+            { q: "Nommez deux villes de la France.", a: "Lyon, Marseille", en: "Name two cities of France.", img: "https://images.unsplash.com/photo-1562813733-b31f71025d54?auto=format&fit=crop&w=400&q=80" },
+            { q: "Nommez deux monuments français.", a: "La tour Eiffel, l'Arc de Triomphe", en: "Name two French monuments.", img: "https://images.unsplash.com/photo-1431274172761-fca41d930114?auto=format&fit=crop&w=400&q=80" },
+            { q: "Nommez deux fleuves français.", a: "La Seine, Le Rhône", en: "Name two French rivers.", img: "https://images.unsplash.com/photo-1522093007474-d86e9bf7ba6f?auto=format&fit=crop&w=400&q=80" },
+            { q: "Quel est le plat traditionnel de la France ?", a: "Le coq au vin", en: "What is the traditional dish of France?", img: "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=400&q=80" },
+            { q: "Quelle fête nationale célèbre-t-on le 14 juillet ?", a: "La Fête Nationale", en: "Which holiday is on July 14th?", img: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=400&q=80" },
+            { q: "Nommez deux montagnes de la France.", a: "Les Alpes, Les Pyrénées", en: "Name two mountains of France.", img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=80" },
+            { q: "Quel est le symbole de la France ?", a: "Le coq gaulois (ou Marianne)", en: "What is the symbol of France?", img: "https://images.unsplash.com/photo-1594787318286-3d835c1d207f?auto=format&fit=crop&w=400&q=80" },
+            { q: "Nommez deux couturiers français.", a: "Coco Chanel, Christian Dior", en: "Name two French fashion designers.", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=400&q=80" }
+        ];
+
+        function renderCivilisationCards() {
+            const container = document.getElementById('civ-container');
+            container.innerHTML = "";
+            civilisationData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "card-flip h-64 cursor-pointer relative w-full group";
+                card.innerHTML = `
+                    <div class="card-inner relative w-full h-full text-center shadow-md rounded-2xl border-2 border-slate-200 bg-white transform transition-transform duration-500">
+                        <div class="card-front flex flex-col bg-white rounded-2xl overflow-hidden h-full">
+                            <img src="${item.img}" class="w-full h-32 object-cover" alt="${item.en}">
+                            <div class="p-3 flex flex-col justify-center items-center flex-grow">
+                                <span class="text-[9px] font-bold text-fuchsia-600 uppercase tracking-wider mb-0.5">Question ${index + 1}</span>
+                                <span class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug">${item.q}</span>
+                                <span class="text-[9px] text-slate-400 font-medium italic mt-0.5">(${item.en})</span>
+                            </div>
+                        </div>
+                        <div class="card-back p-4 flex flex-col justify-center items-center bg-gradient-to-br from-fuchsia-900 to-indigo-950 text-white rounded-2xl border-2 border-fuchsia-500 shadow-lg shadow-fuchsia-500/20 h-full">
+                            <span class="text-[9px] font-bold text-fuchsia-300 uppercase tracking-wider mb-2">Answer / Réponse</span>
+                            <span class="text-base font-bold text-white text-center drop-shadow-md">${item.a}</span>
+                            <span class="text-[9px] text-indigo-200 mt-4 flex items-center gap-1 font-medium bg-white/10 px-2 py-0.5 rounded-full border border-white/10">
+                                🔊 Click to Listen
+                            </span>
+                        </div>
+                    </div>`;
+                card.addEventListener('click', () => {
+                    card.classList.toggle('flipped');
+                    if (card.classList.contains('flipped')) speakText(item.a);
+                });
+                container.appendChild(card);
+            });
+        }
+
+        // --- TOPIC 5: READING DATA ---
+        const readingQuestions = [
+            { q: "1. Où habite Paul ?", en: "Where does Paul live?", keywords: ["habite", "paul", "ville", "france"], sentenceIndex: 0, hint: "habite", answer: "Paul habite dans une petite ville en France.", copypaste: "Paul habite dans une petite ville en France." },
+            { q: "2. Avec qui habite-t-il ?", en: "With whom does he live?", keywords: ["vit", "parents", "sœur", "soeur"], sentenceIndex: 1, hint: "vit", answer: "Il vit avec ses parents et sa sœur.", copypaste: "Il vit avec ses parents et sa sœur." },
+            { q: "3. À quelle heure se lève-t-il ?", en: "At what time does he get up?", keywords: ["lève", "se leve", "se lève", "heures", "sept"], sentenceIndex: 2, hint: "se lève", answer: "Chaque matin, il se lève à sept heures et va à l’école en bus.", copypaste: "Il se lève à sept heures." },
+            { q: "4. Comment va-t-il à l’école ?", en: "How does he go to school?", keywords: ["va", "école", "ecole", "bus"], sentenceIndex: 2, hint: "va", answer: "Chaque matin, il se lève à sept heures et va à l’école en bus.", copypaste: "Il va à l’école en bus." },
+            { q: "5. Quelles matières aime-t-il ?", en: "What subjects does he like?", keywords: ["aime", "matières", "français", "francais", "sport"], sentenceIndex: 3, hint: "aime", answer: "À l’école, il aime le français et le sport.", copypaste: "Il aime le français et le sport." },
+            { q: "6. Que fait-il après les cours ?", en: "What does he do after classes?", keywords: ["après", "cours", "joue", "football"], sentenceIndex: 4, hint: "après les cours", answer: "Après les cours, il joue au football avec ses amis.", copypaste: "Il joue au football avec ses amis." },
+            { q: "7. Avec qui joue-t-il au football ?", en: "With whom does he play football?", keywords: ["joue", "football", "amis"], sentenceIndex: 4, hint: "ses amis", answer: "Après les cours, il joue au football avec ses amis.", copypaste: "Il joue avec ses amis." },
+            { q: "8. Que fait sa famille le soir ?", en: "What does his family do in the evening?", keywords: ["famille", "soir", "mange", "regarde", "télévision"], sentenceIndex: 5, hint: "le soir", answer: "Le soir, sa famille mange ensemble et regarde la télévision.", copypaste: "Sa famille mange ensemble et regarde la télévision." },
+            { q: "9. Regardent-ils la télévision le matin ?", en: "Do they watch television in the morning?", keywords: ["télévision", "matin", "soir", "non"], sentenceIndex: 5, hint: "le soir", answer: "Le soir, sa famille mange ensemble et regarde la télévision.", copypaste: "Non, ils regardent la télévision le soir." },
+            { q: "10. Paul habite-t-il dans une grande ville ?", en: "Does Paul live in a big city?", keywords: ["grande", "petite", "ville", "non"], sentenceIndex: 0, hint: "petite ville", answer: "Paul habite dans une petite ville en France.", copypaste: "Non, il habite dans une petite ville." }
+        ];
+
+        let currentReadingIndex = 0;
+
+        function selectReadingQuestion(index) {
+            currentReadingIndex = index;
+            document.querySelectorAll('.reading-pill').forEach((pill, i) => {
+                pill.className = i === index
+                    ? "reading-pill px-2.5 py-1.5 rounded-lg text-[10px] font-bold bg-sky-600 text-white shadow-sm"
+                    : "reading-pill px-2.5 py-1.5 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition";
+            });
+
+            const qData = readingQuestions[index];
+            document.getElementById('reading-q-label').innerText = `Exam Question ${index + 1}`;
+            document.getElementById('reading-q-text').innerHTML = qData.q;
+            document.getElementById('reading-q-trans').innerText = `Translation: ${qData.en}`;
+
+            document.getElementById('keyword-input').value = "";
+            document.getElementById('scan-feedback-box').classList.add('hidden');
+
+            for (let i = 0; i < 6; i++) {
+                document.getElementById(`sentence-${i}`).className = "transition-all duration-300";
+            }
+        }
+
+        function scanText() {
+            const keyword = document.getElementById('keyword-input').value;
+            const fbBox = document.getElementById('scan-feedback-box');
+            const qData = readingQuestions[currentReadingIndex];
+
+            if (!keyword.trim()) {
+                fbBox.className = "p-3 rounded-xl text-xs border bg-amber-50 border-amber-200 text-amber-800 font-bold mt-2";
+                fbBox.innerHTML = "⚠️ Please type a keyword first!";
+                fbBox.classList.remove('hidden');
+                return;
+            }
+
+            const clean = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+            const cleanInput = clean(keyword);
+            const matched = qData.keywords.some(k => {
+                const cleanK = clean(k);
+                return cleanInput.includes(cleanK) || cleanK.includes(cleanInput);
+            });
+
+            for (let i = 0; i < 6; i++) {
+                document.getElementById(`sentence-${i}`).className = "transition-all duration-300";
+            }
+
+            if (matched) {
+                document.getElementById(`sentence-${qData.sentenceIndex}`).className = "highlight transition-all duration-300";
+                fbBox.className = "p-3.5 rounded-xl text-xs border bg-green-50 border-green-200 text-green-950 leading-relaxed mt-2";
+                fbBox.innerHTML = `
+                    <p class="text-green-800 font-bold mb-0.5">🎯 Keyword matched: "${qData.hint}"!</p>
+                    <p class="text-slate-800 italic mb-2 pb-2 border-b border-green-200/50"><strong>Sentence:</strong> "${qData.answer}"</p>
+                    <p class="text-slate-700 font-medium">💡 <strong>Cheat Answer to write:</strong> <span class="bg-green-100 px-1.5 py-0.5 rounded font-mono font-bold text-green-800">${qData.copypaste}</span></p>
+                `;
+            } else {
+                fbBox.className = "p-3.5 rounded-xl text-xs border bg-red-50 border-red-200 text-red-950 leading-relaxed mt-2";
+                fbBox.innerHTML = `
+                    <p class="text-red-800 font-bold mb-0.5">❌ Keyword not found in question mapping.</p>
+                    <p class="text-slate-700 font-medium">Try typing the verb <strong>"${qData.hint}"</strong> or main noun to highlight the target sentence.</p>
+                `;
+            }
+            fbBox.classList.remove('hidden');
+        }
+
+        function initReadingPractice() {
+            const container = document.getElementById('reading-nav-pills');
+            container.innerHTML = "";
+            readingQuestions.forEach((_, i) => {
+                const btn = document.createElement('button');
+                btn.className = "reading-pill px-2.5 py-1.5 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition";
+                btn.innerText = `Q${i + 1}`;
+                btn.onclick = () => selectReadingQuestion(i);
+                container.appendChild(btn);
+            });
+            selectReadingQuestion(0);
+        }
+
+        window.onload = () => {
+            renderFlashcards(weatherData, 'weather-container');
+            renderFlashcards(clothingData, 'clothing-container');
+
+            renderEssayList();
+            renderActiveEssay();
+
+            renderVocabQuizNav();
+            renderVocabQuizCard();
+
+            switchGrammarQuiz('tenses_mixed');
+            switchTranslationDirection('fr_to_en');
+
+            renderCivilisationCards();
+            initReadingPractice();
+
+            switchTab('topic1');
+        };
+    </script>
+</body>
+
+</html>
